@@ -1,11 +1,14 @@
 package krilovs.andrejs.xo;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
@@ -32,13 +35,18 @@ import java.util.concurrent.TimeoutException;
 public class XoWebSocketProxy extends TextWebSocketHandler {
 
   private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
+  private static final int SEND_TIME_LIMIT_MS = 10_000;
+  private static final int SEND_BUFFER_LIMIT_BYTES = 512 * 1024;
 
   private final XoProperties properties;
   private final HttpClient httpClient = HttpClient.newHttpClient();
   private final Map<String, WebSocket> upstreams = new ConcurrentHashMap<>();
 
   @Override
-  public void afterConnectionEstablished(WebSocketSession session) {
+  public void afterConnectionEstablished(@NonNull WebSocketSession session) {
+    // Сообщения Node-бэкенда приходят из другого потока, чем ответы самого Spring: отправка идёт через потокобезопасную обёртку
+    var client = new ConcurrentWebSocketSessionDecorator(session, SEND_TIME_LIMIT_MS, SEND_BUFFER_LIMIT_BYTES);
+
     try {
       var builder = httpClient.newWebSocketBuilder().connectTimeout(CONNECT_TIMEOUT);
 
@@ -49,7 +57,7 @@ public class XoWebSocketProxy extends TextWebSocketHandler {
       }
 
       var upstream = builder
-        .buildAsync(upstreamUri(session), new UpstreamListener(session))
+        .buildAsync(upstreamUri(session), new UpstreamListener(client))
         .get(CONNECT_TIMEOUT.toSeconds() + 1, TimeUnit.SECONDS);
       upstreams.put(session.getId(), upstream);
     }
@@ -63,7 +71,7 @@ public class XoWebSocketProxy extends TextWebSocketHandler {
   }
 
   @Override
-  protected void handleTextMessage(WebSocketSession session, TextMessage message) {
+  protected void handleTextMessage(@NonNull WebSocketSession session, @NonNull TextMessage message) {
     var upstream = upstreams.get(session.getId());
     if (upstream == null || upstream.isOutputClosed()) {
       return;
@@ -76,7 +84,7 @@ public class XoWebSocketProxy extends TextWebSocketHandler {
   }
 
   @Override
-  public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
+  public void afterConnectionClosed(@NonNull WebSocketSession session, @NonNull CloseStatus status) {
     var upstream = upstreams.remove(session.getId());
     if (upstream != null && !upstream.isOutputClosed()) {
       upstream.sendClose(WebSocket.NORMAL_CLOSURE, "");
@@ -98,19 +106,13 @@ public class XoWebSocketProxy extends TextWebSocketHandler {
   private void fail(WebSocketSession session) {
     log.warn("Бэкенд XO недоступен ({}:{}): не собран или не запущен", properties.effectiveHost(), properties.port());
     try {
-      send(session, new TextMessage("{\"type\":\"ERROR\",\"payload\":{\"message\":\"Сервер игры недоступен\"}}"));
+      var message = Map.of("type", "ERROR", "payload", Map.of("message", "Сервер игры недоступен"));
+      session.sendMessage(new TextMessage(new ObjectMapper().writeValueAsString(message)));
     }
     catch (IOException ignored) {
       // клиент уже ушёл
     }
     closeQuietly(session, CloseStatus.SERVER_ERROR);
-  }
-
-  // WebSocketSession не потокобезопасна: сообщения приходят из потоков клиента и Node-бэкенда
-  private static void send(WebSocketSession session, TextMessage message) throws IOException {
-    synchronized (session) {
-      session.sendMessage(message);
-    }
   }
 
   private static void closeQuietly(WebSocketSession session, CloseStatus status) {
@@ -149,9 +151,9 @@ public class XoWebSocketProxy extends TextWebSocketHandler {
 
         if (client.isOpen()) {
           try {
-            send(client, new TextMessage(text));
+            client.sendMessage(new TextMessage(text));
           }
-          catch (IOException | IllegalStateException e) {
+          catch (IOException | RuntimeException e) {
             log.debug("Не удалось переслать сообщение клиенту {}: {}", client.getId(), e.getMessage());
           }
         }
