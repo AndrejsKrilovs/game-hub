@@ -13,11 +13,25 @@
   --green: #4caf50;
 }
 
+/*
+ * shared-frontend задаёт body высоту экрана, а на экранах до 900px ещё и overflow: hidden (нужно играм).
+ * Главной странице нужна обычная прокрутка: высота по содержимому, но не меньше экрана.
+ */
 body {
   display: grid;
   place-items: center;
+  height: auto;
+  min-height: 100vh;
   margin: 0;
   padding: 20px;
+  overflow: auto;
+}
+
+/* На мобильных 100vh включает скрытую адресную строку, 100dvh — только видимую область */
+@supports (min-height: 100dvh) {
+  body {
+    min-height: 100dvh;
+  }
 }
 
 .container {
