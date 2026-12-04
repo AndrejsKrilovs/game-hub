@@ -2,6 +2,9 @@
 FROM node:24-alpine AS frontend-build
 WORKDIR /app
 
+# Конфиги линтера и форматтера: модули ссылаются на них как на ../.oxlintrc.json и ../.oxfmtrc.json
+COPY .oxlintrc.json .oxfmtrc.json ./
+
 # Копируем package.json всех модулей для кеширования слоев
 COPY shared-frontend/package*.json ./shared-frontend/
 COPY chess-frontend/package*.json ./chess-frontend/
