@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
-import { map, tap, timer } from 'rxjs';
+import { useEffect, useState } from 'react'
+import { map, tap, timer } from 'rxjs'
 
-import type { EventBus } from '../../game/EventBus';
-import { APP_EVENTS } from '../../game/events';
+import type { EventBus } from '../../game/EventBus'
+import { APP_EVENTS } from '../../game/events'
 
 export interface ConfettiPiece {
-  id: number;
-  left: string;
-  animationDuration: string;
-  animationDelay: string;
-  transform: string;
+  id: number
+  left: string
+  animationDuration: string
+  animationDelay: string
+  transform: string
 }
 
-const PIECE_COUNT = 90;
-const CONFETTI_DURATION_MS = 4200;
+const PIECE_COUNT = 90
+const CONFETTI_DURATION_MS = 4200
 
 const createPieces = (): ConfettiPiece[] => {
   return Array.from({ length: PIECE_COUNT }, (_, index) => ({
@@ -22,35 +22,35 @@ const createPieces = (): ConfettiPiece[] => {
     animationDuration: `${1.8 + Math.random() * 1.8}s`,
     animationDelay: `${Math.random() * 0.4}s`,
     transform: `rotate(${Math.random() * 360}deg)`,
-  }));
-};
+  }))
+}
 
 export const useConfettiController = (eventBus: EventBus): ConfettiPiece[] | null => {
-  const [pieces, setPieces] = useState<ConfettiPiece[] | null>(null);
+  const [pieces, setPieces] = useState<ConfettiPiece[] | null>(null)
 
   useEffect(() => {
     const subscription = eventBus
       .observe(APP_EVENTS.confetti)
       .pipe(
         map(() => createPieces()),
-        tap(setPieces)
+        tap(setPieces),
       )
-      .subscribe();
+      .subscribe()
 
     return () => subscription.unsubscribe()
-  }, [eventBus]);
+  }, [eventBus])
 
   useEffect(() => {
     if (!pieces) {
-      return;
+      return
     }
 
     const subscription = timer(CONFETTI_DURATION_MS).subscribe(() => {
-      setPieces(null);
-    });
+      setPieces(null)
+    })
 
     return () => subscription.unsubscribe()
-  }, [pieces]);
+  }, [pieces])
 
-  return pieces;
-};
+  return pieces
+}

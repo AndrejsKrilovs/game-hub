@@ -1,4 +1,5 @@
-export const CHECKERS_EVENTS = {
+/** События доски, одинаковые для всех игр. */
+export const BOARD_EVENTS = {
   cellClick: 'CELL_CLICK',
   clearHighlights: 'CLEAR_HIGHLIGHTS',
   highlightMoves: 'HIGHLIGHT_MOVES',
@@ -6,4 +7,4 @@ export const CHECKERS_EVENTS = {
   wsMove: 'WS:MOVE',
   wsMoves: 'WS:MOVES',
   wsPlayerColor: 'WS:PLAYER_COLOR',
-} as const;
+} as const

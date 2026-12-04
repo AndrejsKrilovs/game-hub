@@ -1,10 +1,3 @@
-export const CHESS_EVENTS = {
-  cellClick: 'CELL_CLICK',
-  clearHighlights: 'CLEAR_HIGHLIGHTS',
-  highlightMoves: 'HIGHLIGHT_MOVES',
-  updateBoard: 'UPDATE_BOARD',
-  wsMove: 'WS:MOVE',
-  wsMoves: 'WS:MOVES',
-  wsPlayerColor: 'WS:PLAYER_COLOR',
-  wsPromotion: 'WS:PROMOTION',
-} as const;
+import { BOARD_EVENTS } from 'shared-frontend'
+
+export const CHESS_EVENTS = { ...BOARD_EVENTS, wsPromotion: 'WS:PROMOTION' } as const

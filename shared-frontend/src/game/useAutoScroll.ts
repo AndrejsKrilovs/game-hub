@@ -1,12 +1,12 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, type RefObject } from 'react'
 
 export const useAutoScroll = (elementRef: RefObject<HTMLElement | null>, dependency: unknown): void => {
   useEffect(() => {
-    const element = elementRef.current;
+    const element = elementRef.current
     if (!element) {
-      return;
+      return
     }
 
-    element.scrollTop = element.scrollHeight;
-  }, [elementRef, dependency]);
-};
+    element.scrollTop = element.scrollHeight
+  }, [elementRef, dependency])
+}

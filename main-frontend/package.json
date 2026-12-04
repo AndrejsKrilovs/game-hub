@@ -3,12 +3,16 @@
   "version": "2.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build"
+    "build": "oxlint -c ../.oxlintrc.json && tsc && vite build",
+    "lint": "oxlint -c ../.oxlintrc.json",
+    "format": "oxfmt -c ../.oxfmtrc.json src vite.config.ts",
+    "format:check": "oxfmt --check -c ../.oxfmtrc.json src vite.config.ts",
+    "prebuild": "npm run format"
   },
   "dependencies": {
+    "axios": "^1.20.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "axios": "^1.20.0",
     "rxjs": "^7.8.2",
     "shared-frontend": "file:../shared-frontend"
   },
@@ -16,6 +20,8 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^5.7.2",
     "vite": "^8.3.0"
   }

@@ -26,4 +26,4 @@ export const APP_EVENTS = {
   addHistory: 'ADD_HISTORY',
   toast: 'TOAST',
   confetti: 'CONFETTI',
-} as const;
+} as const

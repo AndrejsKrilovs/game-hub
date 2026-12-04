@@ -1,8 +1,8 @@
-import React from 'react';
-import { PieceType } from './BoardTypes';
+import React from 'react'
+import { PieceType } from './BoardTypes'
 
 interface PieceProps {
-  piece: PieceType;
+  piece: PieceType
 }
 
 export const Piece: React.FC<PieceProps> = ({ piece }) => (
@@ -12,4 +12,4 @@ export const Piece: React.FC<PieceProps> = ({ piece }) => (
   >
     {piece.type === 'King' ? '♛' : ''}
   </span>
-);
+)
