@@ -47,7 +47,7 @@ body {
 }
 
 #app label {
-	color: var(--text);
+  color: var(--text);
 }
 
 .btn {
@@ -114,7 +114,9 @@ body {
   position: fixed;
   z-index: 1000;
   will-change: opacity, transform;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .toast:not(.show) {
@@ -192,9 +194,15 @@ body {
   width: 100%;
 }
 
-.toast.info .toast-content { border-left: 4px solid #2d6cdf; }
-.toast.success .toast-content { border-left: 4px solid #2ea043; }
-.toast.error .toast-content { border-left: 4px solid #d73a49; }
+.toast.info .toast-content {
+  border-left: 4px solid #2d6cdf;
+}
+.toast.success .toast-content {
+  border-left: 4px solid #2ea043;
+}
+.toast.error .toast-content {
+  border-left: 4px solid #d73a49;
+}
 
 .board {
   display: grid;
@@ -213,7 +221,7 @@ body {
 }
 
 .board.finished::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.3);
@@ -231,8 +239,12 @@ body {
   transition: filter 0.15s ease;
 }
 
-.cell.light { background: var(--light-cell); }
-.cell.dark { background: var(--dark-cell); }
+.cell.light {
+  background: var(--light-cell);
+}
+.cell.dark {
+  background: var(--dark-cell);
+}
 
 .cell:hover {
   filter: brightness(1.1);

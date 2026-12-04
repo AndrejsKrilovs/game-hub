@@ -1,6 +1,6 @@
 interface UserBarProps {
-  username: string;
-  onLogout: () => void;
+  username: string
+  onLogout: () => void
 }
 
 export const UserBar = ({ username, onLogout }: UserBarProps) => (
@@ -12,4 +12,4 @@ export const UserBar = ({ username, onLogout }: UserBarProps) => (
       Выйти
     </button>
   </div>
-);
+)

@@ -1,16 +1,20 @@
-import { GAMES } from "./constants";
-import { useAuthService } from "./hooks/useAuthService";
-import { useGameLauncher } from "./hooks/useGameLauncher";
-import { LoginForm } from "./components/LoginForm";
-import { UserBar } from "./components/UserBar";
-import { GameGrid } from "./components/GameGrid";
+import { GAMES } from './constants'
+import { useAuthService } from './hooks/useAuthService'
+import { useGameLauncher } from './hooks/useGameLauncher'
+import { LoginForm } from './components/LoginForm'
+import { UserBar } from './components/UserBar'
+import { GameGrid } from './components/GameGrid'
 
 export const App = () => {
-  const { username, isAuthChecking, login, logout } = useAuthService();
-  const { loadingGameId, startGame } = useGameLauncher();
+  const { username, isAuthChecking, login, logout } = useAuthService()
+  const { loadingGameId, startGame } = useGameLauncher()
 
   if (isAuthChecking) {
-    return <div className="container"><p>Загрузка...</p></div>;
+    return (
+      <div className="container">
+        <p>Загрузка...</p>
+      </div>
+    )
   }
 
   if (!username) {
@@ -22,7 +26,7 @@ export const App = () => {
         </div>
         <LoginForm onLogin={login} />
       </div>
-    );
+    )
   }
 
   return (
@@ -32,11 +36,7 @@ export const App = () => {
         <UserBar username={username} onLogout={logout} />
       </div>
 
-      <GameGrid
-        games={GAMES}
-        loadingGameId={loadingGameId}
-        onStartGame={startGame}
-      />
+      <GameGrid games={GAMES} loadingGameId={loadingGameId} onStartGame={startGame} />
     </div>
-  );
-};
+  )
+}

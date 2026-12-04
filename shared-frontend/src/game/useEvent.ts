@@ -1,21 +1,20 @@
-import { useEffect, useMemo, useRef } from 'react';
-import type { EventBus, EventPattern } from './EventBus';
-import { toEventKey } from './EventBus';
+import { useEffect, useMemo, useRef } from 'react'
+import { toEventKey, type EventBus, type EventPattern } from './EventBus'
 
 export const useEvent = <T = unknown>(eventBus: EventBus, event: EventPattern, handler: (payload: T) => void): void => {
-  const savedHandler = useRef(handler);
-  const eventKey = useMemo(() => toEventKey(event), [event]);
+  const savedHandler = useRef(handler)
+  const eventKey = useMemo(() => toEventKey(event), [event])
 
   useEffect(() => {
-    savedHandler.current = handler;
-  }, [handler]);
+    savedHandler.current = handler
+  }, [handler])
 
   useEffect(() => {
-    const eventList = eventKey.split('|').filter(Boolean);
+    const eventList = eventKey.split('|').filter(Boolean)
     const subscription = eventBus.observePattern<T>(eventList).subscribe((payload) => {
-      savedHandler.current(payload);
-    });
+      savedHandler.current(payload)
+    })
 
-    return () => subscription.unsubscribe();
-  }, [eventBus, eventKey]);
-};
+    return () => subscription.unsubscribe()
+  }, [eventBus, eventKey])
+}

@@ -1,16 +1,16 @@
-import {ChangeEvent, useState} from "react";
+import { ChangeEvent, useState } from 'react'
 
 interface LoginFormProps {
-  onLogin: (name: string) => Promise<void>;
+  onLogin: (name: string) => Promise<void>
 }
 
 export const LoginForm = ({ onLogin }: LoginFormProps) => {
-  const [inputName, setInputName] = useState("");
+  const [inputName, setInputName] = useState('')
 
   const handleSubmit = (e: ChangeEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    void onLogin(inputName);
-  };
+    e.preventDefault()
+    void onLogin(inputName)
+  }
 
   return (
     <form onSubmit={handleSubmit} className="game-card auth-card">
@@ -28,5 +28,5 @@ export const LoginForm = ({ onLogin }: LoginFormProps) => {
         Войти
       </button>
     </form>
-  );
-};
+  )
+}

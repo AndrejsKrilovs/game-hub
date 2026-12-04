@@ -1,9 +1,9 @@
-import type { UserConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import type { UserConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
 export interface GameConfigOptions {
-  base: string;
-  title: string;
+  base: string
+  title: string
 }
 
 export const createGameConfig = ({ base, title }: GameConfigOptions): UserConfig => {
@@ -17,7 +17,7 @@ export const createGameConfig = ({ base, title }: GameConfigOptions): UserConfig
     <body>
         <script type="module" src="/src/main.tsx"></script>
     </body>
-</html>`;
+</html>`
 
   return {
     base,
@@ -28,20 +28,20 @@ export const createGameConfig = ({ base, title }: GameConfigOptions): UserConfig
         configureServer(server: any) {
           server.middlewares.use((req: any, res: any, next: any) => {
             if (req.url === '/' || req.url === '/index.html') {
-              res.setHeader('Content-Type', 'text/html');
-              return res.end(htmlContent);
+              res.setHeader('Content-Type', 'text/html')
+              return res.end(htmlContent)
             }
-            next();
-          });
+            next()
+          })
         },
         resolveId(id: string) {
           if (id === 'index.html' || id === '/index.html') {
-            return 'index.html';
+            return 'index.html'
           }
         },
         load(id: string) {
           if (id === 'index.html') {
-            return htmlContent;
+            return htmlContent
           }
         },
       },
@@ -55,5 +55,5 @@ export const createGameConfig = ({ base, title }: GameConfigOptions): UserConfig
         input: 'index.html',
       },
     },
-  };
-};
+  }
+}

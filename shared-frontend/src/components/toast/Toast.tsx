@@ -1,36 +1,32 @@
-import React from 'react';
-import type { EventBus } from '../../game/EventBus';
+import React from 'react'
+import type { EventBus } from '../../game/EventBus'
 
-import { useToastController, type ColorType,} from './useToastController';
+import { useToastController, type ColorType } from './useToastController'
 
-export type { ToastType } from './useToastController';
+export type { ToastType } from './useToastController'
 
 interface ToastProps {
-  eventBus: EventBus;
+  eventBus: EventBus
 }
 
 interface ColorButtonProps {
-  color: ColorType;
-  label: string;
-  selectedColor: ColorType | null;
-  onSelect: (color: ColorType) => void;
+  color: ColorType
+  label: string
+  selectedColor: ColorType | null
+  onSelect: (color: ColorType) => void
 }
 
-const ColorButton: React.FC<ColorButtonProps> = ({ color, label, selectedColor, onSelect }) =>
-  (
-    <button
-      className={`btn btn-end ${selectedColor === color ? 'btn-selected' : ''}`}
-      onClick={() => onSelect(color)}
-    >
-      {label}
-    </button>
-  );
+const ColorButton: React.FC<ColorButtonProps> = ({ color, label, selectedColor, onSelect }) => (
+  <button className={`btn btn-end ${selectedColor === color ? 'btn-selected' : ''}`} onClick={() => onSelect(color)}>
+    {label}
+  </button>
+)
 
 export const Toast: React.FC<ToastProps> = ({ eventBus }) => {
-  const toastController = useToastController({ eventBus });
-  const { toast, selectedColor } = toastController;
+  const toastController = useToastController({ eventBus })
+  const { toast, selectedColor } = toastController
   if (!toast) {
-    return null;
+    return null
   }
 
   return (
@@ -56,18 +52,10 @@ export const Toast: React.FC<ToastProps> = ({ eventBus }) => {
           </div>
 
           <div className="toast-actions toast-actions-vertical">
-            <button
-              className="btn btn-start"
-              onClick={toastController.startGame}
-              disabled={!selectedColor}
-            >
+            <button className="btn btn-start" onClick={toastController.startGame} disabled={!selectedColor}>
               Старт
             </button>
-            <button
-              className="btn btn-start"
-              onClick={toastController.invite}
-              disabled={!selectedColor}
-            >
+            <button className="btn btn-start" onClick={toastController.invite} disabled={!selectedColor}>
               Пригласить друга
             </button>
           </div>
@@ -105,5 +93,5 @@ export const Toast: React.FC<ToastProps> = ({ eventBus }) => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}

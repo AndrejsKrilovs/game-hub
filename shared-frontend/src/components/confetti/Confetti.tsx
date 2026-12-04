@@ -1,15 +1,15 @@
-import React from 'react';
-import type { EventBus } from '../../game/EventBus';
-import { useConfettiController } from './useConfettiController';
+import React from 'react'
+import type { EventBus } from '../../game/EventBus'
+import { useConfettiController } from './useConfettiController'
 
 interface ConfettiProps {
-  eventBus: EventBus;
+  eventBus: EventBus
 }
 
 export const Confetti: React.FC<ConfettiProps> = ({ eventBus }) => {
-  const pieces = useConfettiController(eventBus);
+  const pieces = useConfettiController(eventBus)
   if (!pieces) {
-    return null;
+    return null
   }
 
   return (
@@ -27,5 +27,5 @@ export const Confetti: React.FC<ConfettiProps> = ({ eventBus }) => {
         />
       ))}
     </div>
-  );
-};
+  )
+}
