@@ -14,7 +14,7 @@ export { Sidebar } from './components/sidebar/Sidebar'
 export type { HistoryFormatter } from './components/sidebar/Sidebar'
 
 export { Toast } from './components/toast/Toast'
-export type { ToastType } from './components/toast/Toast'
+export type { ColorPickerLabels, ToastType } from './components/toast/Toast'
 
 export { Confetti } from './components/confetti/Confetti'
 

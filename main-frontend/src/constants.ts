@@ -17,6 +17,13 @@ export const GAMES: Game[] = [
     startEndpoint: '/games/checkers/start',
     targetUrl: '/checkers/',
   },
+  {
+    id: 'xo',
+    title: 'Крестики-нолики',
+    icon: '✕◯',
+    active: true,
+    startEndpoint: '/games/xo/start',
+    targetUrl: '/xo/',
+  },
   { id: 'blackjack', title: 'Blackjack', icon: '🂠', active: false },
-  { id: 'tic-tac-toe', title: 'Крестики-Нолики', icon: '✕◯', active: false },
 ]

@@ -8,7 +8,8 @@ import java.util.Optional;
 
 public enum GameAccess {
     CHESS("chess"),
-    CHECKERS("checkers");
+    CHECKERS("checkers"),
+    XO("xo");
 
     private final String path;
     private final String allowedAttribute;

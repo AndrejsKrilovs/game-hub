@@ -5,8 +5,22 @@ import { useToastController, type ColorType } from './useToastController'
 
 export type { ToastType } from './useToastController'
 
+/** Подписи выбора стороны: по умолчанию цвета фигур, игра может заменить их (например, на X и O). */
+export interface ColorPickerLabels {
+  title: string
+  white: string
+  black: string
+}
+
+export const DEFAULT_COLOR_PICKER_LABELS: ColorPickerLabels = {
+  title: 'Выберите цвет фигур',
+  white: 'Белые',
+  black: 'Чёрные',
+}
+
 interface ToastProps {
   eventBus: EventBus
+  colorLabels?: ColorPickerLabels
 }
 
 interface ColorButtonProps {
@@ -22,7 +36,7 @@ const ColorButton: React.FC<ColorButtonProps> = ({ color, label, selectedColor, 
   </button>
 )
 
-export const Toast: React.FC<ToastProps> = ({ eventBus }) => {
+export const Toast: React.FC<ToastProps> = ({ eventBus, colorLabels = DEFAULT_COLOR_PICKER_LABELS }) => {
   const toastController = useToastController({ eventBus })
   const { toast, selectedColor } = toastController
   if (!toast) {
@@ -33,19 +47,19 @@ export const Toast: React.FC<ToastProps> = ({ eventBus }) => {
     <div className={`toast ${toast.kind === 'message' ? toast.type : 'info'} show`}>
       {toast.kind === 'color' && (
         <div className="toast-content">
-          <div>Выберите цвет фигур</div>
+          <div>{colorLabels.title}</div>
 
           <div className="toast-actions">
             <ColorButton
               color="WHITE"
-              label="Белые"
+              label={colorLabels.white}
               selectedColor={selectedColor}
               onSelect={toastController.selectColor}
             />
 
             <ColorButton
               color="BLACK"
-              label="Чёрные"
+              label={colorLabels.black}
               selectedColor={selectedColor}
               onSelect={toastController.selectColor}
             />
