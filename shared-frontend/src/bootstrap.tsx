@@ -13,9 +13,10 @@ import { useBaseGameController } from './game/useBaseGameController'
 import { Sidebar } from './components/sidebar/Sidebar'
 import type { HistoryFormatter } from './components/sidebar/Sidebar'
 import { Toast } from './components/toast/Toast'
+import type { ColorPickerLabels } from './components/toast/Toast'
 import { Confetti } from './components/confetti/Confetti'
 
-export type GameName = 'chess' | 'checkers' | 'tictactoe' | 'cards'
+export type GameName = 'chess' | 'checkers' | 'xo' | 'cards'
 
 export interface BootstrapGameContext {
   eventBus: EventBus
@@ -25,6 +26,8 @@ export interface BootstrapGameContext {
 export interface BootstrapGameOptions {
   historyFormatter?: HistoryFormatter
   renderGame?: (context: BootstrapGameContext) => ReactNode
+  /** Подписи выбора стороны вместо «Белые/Чёрные», например X и O для крестиков-ноликов. */
+  colorLabels?: ColorPickerLabels
 }
 
 const initCap = (value: string): string => {
@@ -107,7 +110,7 @@ const GameRoot: React.FC<GameRootProps> = ({ context, options }) => {
 }
 
 export const bootstrapGame = (gameName: GameName, options: BootstrapGameOptions = {}) => {
-  const { historyFormatter } = options
+  const { historyFormatter, colorLabels } = options
 
   ensureBaseLayout()
   document.title = initCap(gameName)
@@ -129,7 +132,7 @@ export const bootstrapGame = (gameName: GameName, options: BootstrapGameOptions 
 
   overlayRoot.render(
     <>
-      <Toast eventBus={eventBus} />
+      <Toast eventBus={eventBus} colorLabels={colorLabels} />
       <Confetti eventBus={eventBus} />
     </>,
   )

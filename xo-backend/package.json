@@ -1,0 +1,30 @@
+{
+  "name": "xo-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsc --watch --preserveWatchOutput",
+    "start": "node dist/server.js",
+    "build": "oxlint -c ../.oxlintrc.json && tsc",
+    "test": "tsc && node --test \"dist/**/*.test.js\"",
+    "lint": "oxlint -c ../.oxlintrc.json",
+    "format": "oxfmt -c ../.oxfmtrc.json src",
+    "format:check": "oxfmt --check -c ../.oxfmtrc.json src",
+    "prebuild": "npm run format"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^5.7.2"
+  }
+}

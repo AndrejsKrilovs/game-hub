@@ -32,11 +32,14 @@ dependencies {
   developmentOnly("org.springframework.boot:spring-boot-devtools")
   implementation("org.springframework.boot:spring-boot-starter-web")
   implementation("org.springframework.boot:spring-boot-starter-security")
+  implementation("org.springframework.boot:spring-boot-starter-websocket")
 }
 
 val sharedFrontendDir = file("shared-frontend")
 val mainFrontendDir = file("main-frontend")
-val npmCommand = if (System.getProperty("os.name").contains("Windows")) "npm.cmd" else "npm"
+val npmCommand = if (System.getProperty("os.name").contains("Windows")) "npm.cmd"
+else "/Users/andrejs.krilovs/.nvm/versions/node/v24.15.0/bin/npm"
+
 
 fun frontendSourceTree(dir: File) = fileTree(dir) {
   exclude("dist", "node_modules", ".vite")
@@ -65,7 +68,7 @@ fun registerFrontendModule(
   }
 
   val build = tasks.register<Exec>("npm${name}Build") {
-    description = "Builds $name frontend"
+    description = "Builds $name"
     workingDir = dir
     dependsOn(install)
 
@@ -90,6 +93,12 @@ val sharedBuild = registerFrontendModule(
   dir = sharedFrontendDir
 )
 
+// Node.js-бэкенд крестиков-ноликов: собирается в xo-backend/dist, запускается Spring'ом при старте (см. XoBackendProcess)
+val xoBackendBuild = registerFrontendModule(
+  name = "XoBackend",
+  dir = file("xo-backend")
+)
+
 val mainBuild = registerFrontendModule(
   name = "Main",
   dir = mainFrontendDir,
@@ -97,7 +106,7 @@ val mainBuild = registerFrontendModule(
 )
 
 // Фронтенды игр: каталог "<игра>-frontend", публикуется в static/<игра>
-val gameFrontends = listOf("chess", "checkers")
+val gameFrontends = listOf("chess", "checkers", "xo")
 
 val gameBuilds = gameFrontends.associateWith { game ->
   registerFrontendModule(
@@ -125,13 +134,25 @@ val syncFrontendStatic = tasks.register<Sync>("syncFrontendStatic") {
   }
 }
 
+// Бэкенд XO собирается вместе с ресурсами: так он есть и при запуске из IDE, а не только через bootRun
 tasks.named("processResources") {
-  dependsOn(syncFrontendStatic)
+  dependsOn(syncFrontendStatic, xoBackendBuild)
+}
+
+// node лежит рядом с npm; если npm найден через PATH, Spring запустит просто "node"
+val nodeCommand = File(npmCommand).parentFile
+  ?.resolve(if (System.getProperty("os.name").contains("Windows")) "node.exe" else "node")
+  ?.path
+  ?: "node"
+
+tasks.bootRun {
+  environment("XO_NODE_COMMAND", nodeCommand)
 }
 
 tasks.named<Delete>("clean") {
   delete(file("src/main/resources/static"))
   delete(mainFrontendDir.resolve("dist"))
   gameFrontends.forEach { delete(file("$it-frontend/dist")) }
+  delete(file("xo-backend/dist"))
   delete(sharedFrontendDir.resolve("dist"))
 }

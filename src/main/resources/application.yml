@@ -18,3 +18,12 @@ app:
     empty-game-ttl-seconds: 60 # время жизни приглашённой игры без подключённых игроков
     # Список разрешённых Origin через запятую (пусто = только same-origin), например для dev: http://localhost:5173
     allowed-origins: ${WS_ALLOWED_ORIGINS:}
+
+  # Node.js-бэкенд крестиков-ноликов: Spring запускает его сам и проксирует на него /xo/ws
+  xo:
+    autostart: ${XO_AUTOSTART:true} # false — не запускать Node-процесс (бэкенд запущен отдельно или на другом хосте)
+    host: ${XO_HOST:127.0.0.1}
+    port: ${XO_PORT:3001}
+    secure: ${XO_SECURE:false} # true — подключаться к бэкенду по wss
+    node-command: ${XO_NODE_COMMAND:node}
+    script: xo-backend/dist/server.js

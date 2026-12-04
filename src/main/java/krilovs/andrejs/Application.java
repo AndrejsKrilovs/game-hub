@@ -1,6 +1,7 @@
 package krilovs.andrejs;
 
 import jakarta.servlet.http.HttpSession;
+import krilovs.andrejs.xo.XoProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -20,7 +21,7 @@ import java.util.Map;
 @Controller
 @SpringBootApplication
 @RequiredArgsConstructor
-@EnableConfigurationProperties(AppSessionProperties.class)
+@EnableConfigurationProperties({AppSessionProperties.class, XoProperties.class})
 public class Application {
     private final AppSessionProperties sessionProperties;
 
@@ -40,7 +41,7 @@ public class Application {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping({"/{game:chess|checkers}", "/{game:chess|checkers}/"})
+    @GetMapping({"/{game:chess|checkers|xo}", "/{game:chess|checkers|xo}/"})
     public String game(@PathVariable String game,
                        HttpSession session,
                        @RequestParam(required = false) String gameSessionId) {

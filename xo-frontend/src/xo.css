@@ -1,0 +1,73 @@
+.xo {
+  /* 10 клеток по ширине примерно как шахматная доска 8×85px */
+  --xo-cell: calc(var(--cell-size) * 0.8);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.xo-status {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.xo-board {
+  display: grid;
+  grid-template: repeat(10, var(--xo-cell)) / repeat(10, var(--xo-cell));
+  gap: 2px;
+
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--dark-cell);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.xo-board.finished {
+  filter: grayscale(0.4) brightness(0.9);
+}
+
+.xo-cell {
+  display: grid;
+  place-items: center;
+  padding: 0;
+
+  border: none;
+  border-radius: 4px;
+  background: var(--light-cell);
+
+  font-family: inherit;
+  font-size: calc(var(--xo-cell) * 0.62);
+  line-height: 1;
+  user-select: none;
+
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.xo-cell:disabled {
+  cursor: default;
+}
+
+.xo-cell:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+.xo-cell.mark-x {
+  color: #c0392b;
+}
+
+.xo-cell.mark-o {
+  color: #1f4e79;
+}
+
+.xo-cell.win {
+  background: rgba(255, 215, 0, 0.75);
+}
+
+.xo-cell.last {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
